@@ -50,7 +50,7 @@ func main() {
 	h := handler.New()
 	h.SlashCommand("/rate", commands.RateHandler(cfg))
 	h.Autocomplete("/rate", commands.RateAutocompleteHandler)
-	h.SlashCommand("/info", commands.InfoHandler())
+	h.SlashCommand("/info", commands.InfoHandler(cfg))
 	h.SlashCommand("/teams", commands.TeamsHandler(b, cfg))
 	h.SlashCommand("/leaderboard", commands.LeaderboardHandler())
 	h.SlashCommand("/history", commands.HistoryHandler(b))

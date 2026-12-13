@@ -1,11 +1,10 @@
 package commands
 
 import (
-	"encoding/json"
 	"fmt"
-	"io"
 	"math/rand"
-	"net/http"
+	"sync"
+	"time"
 
 	dbot "github.com/renja-g/Barkeeper"
 	"github.com/renja-g/Barkeeper/constants"
@@ -15,7 +14,7 @@ import (
 	"github.com/google/uuid"
 )
 
-var DataCache = make(map[string]constants.AccountData)
+var DataCache sync.Map // verification ID to constants.AccountData
 
 var link_account = discord.SlashCommandCreate{
 	Name:        "link_account",
@@ -71,14 +70,19 @@ func LinkAccountHandler(cfg *dbot.Config) handler.SlashCommandHandler {
 		tagLine := data.String("tag_line")
 		region := data.String("region")
 
+		lookupFailed := func() error {
+			_, err := e.UpdateInteractionResponse(discord.NewMessageUpdateBuilder().
+				SetContent("Could not look up that Riot account. Check the Riot ID and region or try again later.").Build())
+			return err
+		}
 		riotResponse, err := verifyRiotAccount(cfg.RiotApiKey, gameName, tagLine)
-		if err != nil {
-			return e.CreateMessage(discord.NewMessageCreateBuilder().SetContent(err.Error()).Build())
+		if err != nil || riotResponse.PUUID == "" {
+			return lookupFailed()
 		}
 
-		summonerResponse, err := fetchSummonerData(cfg.RiotApiKey, riotResponse.PUUID, region)
+		summonerResponse, err := FetchSummonerData(cfg.RiotApiKey, riotResponse.PUUID, region)
 		if err != nil {
-			return e.CreateMessage(discord.NewMessageCreateBuilder().SetContent(err.Error()).Build())
+			return lookupFailed()
 		}
 
 		accountData := constants.AccountData{
@@ -88,44 +92,15 @@ func LinkAccountHandler(cfg *dbot.Config) handler.SlashCommandHandler {
 		}
 
 		dataID := uuid.New().String()
-		DataCache[dataID] = accountData
+		DataCache.Store(dataID, accountData)
 
-		return sendVerificationMessage(e, accountData, dataID)
+		if err := sendVerificationMessage(e, accountData, dataID); err != nil {
+			DataCache.Delete(dataID)
+			return err
+		}
+		time.AfterFunc(15*time.Minute, func() { DataCache.Delete(dataID) })
+		return nil
 	}
-}
-
-func verifyRiotAccount(apiKey, gameName, tagLine string) (*constants.RiotAccountResponse, error) {
-	url := fmt.Sprintf("https://europe.api.riotgames.com/riot/account/v1/accounts/by-riot-id/%s/%s?api_key=%s", gameName, tagLine, apiKey)
-	return makeRequest[constants.RiotAccountResponse](url, "Failed to verify account")
-}
-
-func fetchSummonerData(apiKey, puuid, region string) (*constants.SummonerResponse, error) {
-	url := fmt.Sprintf("https://%s.api.riotgames.com/lol/summoner/v4/summoners/by-puuid/%s?api_key=%s", region, puuid, apiKey)
-	return makeRequest[constants.SummonerResponse](url, "Failed to fetch summoner data")
-}
-
-func makeRequest[T any](url, errorMessage string) (*T, error) {
-	resp, err := http.Get(url)
-	if err != nil {
-		return nil, fmt.Errorf("%s: %w", errorMessage, err)
-	}
-	defer resp.Body.Close()
-
-	if resp.StatusCode != http.StatusOK {
-		return nil, fmt.Errorf("%s: status code %d", errorMessage, resp.StatusCode)
-	}
-
-	body, err := io.ReadAll(resp.Body)
-	if err != nil {
-		return nil, fmt.Errorf("failed to read response: %w", err)
-	}
-
-	var result T
-	if err := json.Unmarshal(body, &result); err != nil {
-		return nil, fmt.Errorf("failed to parse response: %w", err)
-	}
-
-	return &result, nil
 }
 
 var icons = map[int]string{
@@ -156,7 +131,7 @@ func getIconName(iconID int) string {
 }
 
 func sendVerificationMessage(e *handler.CommandEvent, accountData constants.AccountData, dataID string) error {
-	imageURL := fmt.Sprintf("https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default//v1/profile-icons/%d.jpg", accountData.VerifyImageID)
+	imageURL := fmt.Sprintf("https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default/v1/profile-icons/%d.jpg", accountData.VerifyImageID)
 
 	embed := discord.NewEmbedBuilder().
 		SetTitle("Verify Account").

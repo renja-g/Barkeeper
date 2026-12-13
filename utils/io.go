@@ -3,27 +3,36 @@ package utils
 import (
 	"encoding/json"
 	"os"
+	"sync"
 
 	"github.com/renja-g/Barkeeper/constants"
 )
 
-func SaveProfiles(profiles []constants.Profile) error {
-	// Open a new file for writing only
-	file, err := os.OpenFile("data/profiles.json", os.O_WRONLY|os.O_CREATE, 0644)
+var profileMu sync.Mutex
+
+// Serialize profile edits so linking an account cannot overwrite a concurrent rating or match result.
+func UpdateProfiles(edit func([]constants.Profile) []constants.Profile) error {
+	profileMu.Lock()
+	defer profileMu.Unlock()
+	profiles, err := GetProfiles()
 	if err != nil {
 		return err
 	}
-	defer file.Close()
-
-	// Encode the profiles to the JSON format and write it to the file
+	file, err := os.CreateTemp("data", ".profiles-*")
+	if err != nil {
+		return err
+	}
+	defer os.Remove(file.Name())
 	encoder := json.NewEncoder(file)
 	encoder.SetIndent("", "    ")
-	err = encoder.Encode(profiles)
-	if err != nil {
+	if err := encoder.Encode(edit(profiles)); err != nil {
+		file.Close()
 		return err
 	}
-
-	return nil
+	if err := file.Close(); err != nil {
+		return err
+	}
+	return os.Rename(file.Name(), "data/profiles.json")
 }
 
 func GetProfiles() ([]constants.Profile, error) {

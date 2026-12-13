@@ -44,31 +44,17 @@ func RateHandler(cfg *dbot.Config) handler.SlashCommandHandler {
 			SetColor(0x00ff00).
 			Build()
 
-		profiles, err := utils.GetProfiles()
-		if err != nil {
-			return err
-		}
-
-		// Check if the user has already been rated
-		found := false
-		for i, profile := range profiles {
-			if profile.UserID == e.SlashCommandInteractionData().User("user").ID {
-				profiles[i].Rating = e.SlashCommandInteractionData().Int("rating")
-				found = true
-				break
+		err = utils.UpdateProfiles(func(profiles []constants.Profile) []constants.Profile {
+			userID := data.User("user").ID
+			rating := data.Int("rating")
+			for i, profile := range profiles {
+				if profile.UserID == userID {
+					profiles[i].Rating = rating
+					return profiles
+				}
 			}
-		}
-
-		// If the user has not been rated yet, add a new profile
-		if !found {
-			profiles = append(profiles, constants.Profile{
-				UserID: e.SlashCommandInteractionData().User("user").ID,
-				Rating: e.SlashCommandInteractionData().Int("rating"),
-				// Wins and losses are set to 0 by default
-			})
-		}
-
-		err = utils.SaveProfiles(profiles)
+			return append(profiles, constants.Profile{UserID: userID, Rating: rating})
+		})
 		if err != nil {
 			return err
 		}

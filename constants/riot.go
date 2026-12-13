@@ -15,6 +15,13 @@ type RiotAccountResponse struct {
 	TagLine  string `json:"tagLine"`
 }
 
+type LeagueEntryResponse struct {
+	QueueType    string `json:"queueType"`
+	Tier         string `json:"tier"`
+	Rank         string `json:"rank"`
+	LeaguePoints int    `json:"leaguePoints"`
+}
+
 type AccountData struct {
 	RiotAccountResponse
 	Region        string
