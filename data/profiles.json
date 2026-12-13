@@ -3,7 +3,7 @@
         "userID": "319459741287972867",
         "rating": 5,
         "wins": 19,
-        "losses": 14,
+        "losses": 16,
         "verifiedPUUID": "C042fyDrKpfIVbmZBhhSW5cRUef22SqKmkWNZ5FT3jaT2pmOorwcDYP6z2joumfCEhZk7nLRqdjwVQ",
         "summonerID": "2s_BAfXMunU40q1CXPgxhk75NnSkGj2awj4N-u-obAp3PEI"
     },
@@ -28,8 +28,8 @@
     {
         "userID": "246770217064202240",
         "rating": 8,
-        "wins": 28,
-        "losses": 22
+        "wins": 33,
+        "losses": 30
     },
     {
         "userID": "401448318602969118",
@@ -40,8 +40,8 @@
     {
         "userID": "1041344858008342589",
         "rating": 9,
-        "wins": 27,
-        "losses": 22
+        "wins": 38,
+        "losses": 26
     },
     {
         "userID": "693227659777278012",
@@ -51,9 +51,9 @@
     },
     {
         "userID": "208969370859339779",
-        "rating": 6,
-        "wins": 18,
-        "losses": 32
+        "rating": 3,
+        "wins": 20,
+        "losses": 42
     },
     {
         "userID": "545341717029847050",
@@ -63,14 +63,14 @@
     },
     {
         "userID": "363607955989331971",
-        "rating": 5,
-        "wins": 7,
-        "losses": 3
+        "rating": 4,
+        "wins": 10,
+        "losses": 5
     },
     {
         "userID": "879378292308869170",
         "rating": 5,
-        "wins": 14,
+        "wins": 15,
         "losses": 11
     },
     {
@@ -82,7 +82,7 @@
     {
         "userID": "944773929623502851",
         "rating": 5,
-        "wins": 5,
+        "wins": 8,
         "losses": 7
     },
     {
@@ -105,9 +105,9 @@
     },
     {
         "userID": "587686927776350229",
-        "rating": 6,
-        "wins": 11,
-        "losses": 17
+        "rating": 7,
+        "wins": 12,
+        "losses": 18
     },
     {
         "userID": "235789013829681156",
@@ -118,19 +118,19 @@
     {
         "userID": "586850636981731328",
         "rating": 8,
-        "wins": 7,
-        "losses": 6
+        "wins": 9,
+        "losses": 13
     },
     {
         "userID": "568396337394221066",
-        "rating": 7,
-        "wins": 18,
-        "losses": 12
+        "rating": 9,
+        "wins": 25,
+        "losses": 18
     },
     {
         "userID": "667724171169497110",
         "rating": 9,
-        "wins": 8,
+        "wins": 10,
         "losses": 5
     },
     {
@@ -166,8 +166,8 @@
     {
         "userID": "324187762968363028",
         "rating": 4,
-        "wins": 5,
-        "losses": 4
+        "wins": 7,
+        "losses": 5
     },
     {
         "userID": "1243834080374820905",
@@ -183,9 +183,9 @@
     },
     {
         "userID": "392758669428654080",
-        "rating": 6,
-        "wins": 2,
-        "losses": 6
+        "rating": 3,
+        "wins": 5,
+        "losses": 10
     },
     {
         "userID": "272332811933843456",
@@ -225,9 +225,9 @@
     },
     {
         "userID": "316199066826702848",
-        "rating": 6,
-        "wins": 3,
-        "losses": 3
+        "rating": 10,
+        "wins": 12,
+        "losses": 8
     },
     {
         "userID": "178573295657025538",
@@ -237,9 +237,9 @@
     },
     {
         "userID": "536303582308335626",
-        "rating": 5,
-        "wins": 4,
-        "losses": 0
+        "rating": 6,
+        "wins": 11,
+        "losses": 2
     },
     {
         "userID": "191541555193053184",
@@ -251,31 +251,31 @@
         "userID": "152491876111482880",
         "rating": 2,
         "wins": 2,
-        "losses": 1
+        "losses": 2
     },
     {
         "userID": "579265653974892544",
         "rating": 4,
-        "wins": 2,
-        "losses": 7
+        "wins": 5,
+        "losses": 12
     },
     {
         "userID": "535834233814515723",
         "rating": 5,
-        "wins": 6,
-        "losses": 3
+        "wins": 13,
+        "losses": 13
     },
     {
         "userID": "458286633821667329",
         "rating": 4,
-        "wins": 3,
-        "losses": 5
+        "wins": 5,
+        "losses": 6
     },
     {
         "userID": "382896065017282560",
         "rating": 6,
         "wins": 1,
-        "losses": 2
+        "losses": 4
     },
     {
         "userID": "625760548709203968",
@@ -286,13 +286,13 @@
     {
         "userID": "466273967712501761",
         "rating": 4,
-        "wins": 2,
+        "wins": 5,
         "losses": 0
     },
     {
         "userID": "339079086339129366",
         "rating": 5,
-        "wins": 1,
+        "wins": 2,
         "losses": 1
     },
     {
@@ -300,5 +300,53 @@
         "rating": 4,
         "wins": 0,
         "losses": 1
+    },
+    {
+        "userID": "711883782369837068",
+        "rating": 1,
+        "wins": 1,
+        "losses": 1
+    },
+    {
+        "userID": "520387319317135371",
+        "rating": 4,
+        "wins": 2,
+        "losses": 0
+    },
+    {
+        "userID": "281845146117603330",
+        "rating": 2,
+        "wins": 0,
+        "losses": 2
+    },
+    {
+        "userID": "1292857464156586037",
+        "rating": 5,
+        "wins": 2,
+        "losses": 4
+    },
+    {
+        "userID": "175974683122860033",
+        "rating": 8,
+        "wins": 0,
+        "losses": 4
+    },
+    {
+        "userID": "374622551134961669",
+        "rating": 4,
+        "wins": 3,
+        "losses": 3
+    },
+    {
+        "userID": "399987159525883914",
+        "rating": 7,
+        "wins": 1,
+        "losses": 0
+    },
+    {
+        "userID": "822152683259166770",
+        "rating": 3,
+        "wins": 2,
+        "losses": 0
     }
 ]
