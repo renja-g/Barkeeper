@@ -48,7 +48,7 @@ func (b *Bot) SetupBot(listeners ...bot.EventListener) {
 			cache.FlagChannels,
 			cache.FlagPresences,
 		)),
-		bot.WithEventListeners(b.Paginator),
+		bot.WithEventListeners(b.Paginator, bot.NewListenerFunc(b.onGuildReady)),
 		bot.WithEventListeners(listeners...),
 	)
 	if err != nil {
@@ -61,4 +61,18 @@ func (b *Bot) OnReady(_ *events.Ready) {
 	if err := b.Client.SetPresence(context.TODO(), gateway.WithListeningActivity("you"), gateway.WithOnlineStatus(discord.OnlineStatusOnline)); err != nil {
 		b.Logger.Error("Failed to set presence", slog.Any("error", err))
 	}
+}
+
+func (b *Bot) onGuildReady(e *events.GuildReady) {
+	lobby, ok := b.Client.Caches().GuildAudioChannel(b.Config.LobbyChannelID)
+	if !ok || lobby.GuildID() != e.GuildID {
+		return
+	}
+	count := 0
+	b.Client.Caches().VoiceStatesForEach(e.GuildID, func(state discord.VoiceState) {
+		if state.ChannelID != nil && *state.ChannelID == lobby.ID() {
+			count++
+		}
+	})
+	b.Logger.Info("Voice cache ready", "guild", e.GuildID, "lobby_members", count)
 }

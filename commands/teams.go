@@ -19,19 +19,21 @@ var teams = discord.SlashCommandCreate{
 
 func TeamsHandler(b *dbot.Bot, cfg *dbot.Config) handler.SlashCommandHandler {
 	return func(data discord.SlashCommandInteractionData, e *handler.CommandEvent) error {
+		guildID := *e.GuildID()
 		// Check if the user has the admin role
-		member, err := e.Client().Rest().GetMember(*e.GuildID(), e.User().ID)
+		member, err := e.Client().Rest().GetMember(guildID, e.User().ID)
 		if err != nil {
 			return err
 		}
 
-		if !utils.HasAdminRole(member, cfg.AdminRoleForGuild(*e.GuildID())) {
+		if !utils.HasAdminRole(member, cfg.AdminRoleForGuild(guildID)) {
 			return nil
 		}
 
 		// Check if the user is in a voice channel
-		voiceState, ok := b.Client.Caches().VoiceState(*e.GuildID(), e.User().ID)
-		if !ok {
+		caches := b.Client.Caches()
+		voiceState, ok := caches.VoiceState(guildID, e.User().ID)
+		if !ok || voiceState.ChannelID == nil {
 			embed := discord.NewEmbedBuilder().
 				SetTitle("User not found").
 				SetDescriptionf("You are not in a voice channel.").
@@ -43,24 +45,11 @@ func TeamsHandler(b *dbot.Bot, cfg *dbot.Config) handler.SlashCommandHandler {
 			})
 		}
 
-		// Get the voice channel
-		audioChannel, ok := b.Client.Caches().GuildAudioChannel(*voiceState.ChannelID)
-		if !ok {
-			embed := discord.NewEmbedBuilder().
-				SetTitle("Channel not found").
-				SetDescriptionf("The voice channel you are in was not found.").
-				SetColor(0xff0000).
-				Build()
-
-			return e.CreateMessage(discord.MessageCreate{
-				Embeds: []discord.Embed{embed},
-			})
-		}
-
 		// Get the members in the voice channel
+		channelID := *voiceState.ChannelID
 		var ids []snowflake.ID
-		b.Client.Caches().VoiceStatesForEach(audioChannel.GuildID(), func(state discord.VoiceState) {
-			if state.ChannelID != nil && *state.ChannelID == audioChannel.ID() {
+		caches.VoiceStatesForEach(guildID, func(state discord.VoiceState) {
+			if state.ChannelID != nil && *state.ChannelID == channelID {
 				ids = append(ids, state.UserID)
 			}
 		})
