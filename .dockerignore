@@ -4,3 +4,6 @@ README.md
 LICENSE
 config.json
 config.json.example
+.git/
+barkeeper
+data/
